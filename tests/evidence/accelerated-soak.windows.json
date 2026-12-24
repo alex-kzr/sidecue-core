@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-08",
+  "platform": "Windows x86_64-pc-windows-msvc",
+  "command": "cargo test --locked --offline -j 2 --test accelerated_soak -- --nocapture --test-threads=1",
+  "scope": "core-only accelerated synthetic timestamps; no actual audio, cloud STT, UI or device lifecycle",
+  "audioTimeMs": 3600000,
+  "wallClockMs": 167251,
+  "hypothesisEvents": 86400,
+  "finalSegmentInputs": 14400,
+  "sourceCount": 2,
+  "connectionEpochsPerSource": 6,
+  "maxCurrentRowCount": 10000,
+  "maxLiveTextCapacityBytes": 1580000,
+  "retainedFinalRows": 10000,
+  "snapshotsSaved": 600,
+  "snapshotsRetained": 500,
+  "sessionClearDeleteCycles": 100,
+  "databasePeakBytes": 37158912,
+  "finalSessions": 0,
+  "sqliteFileRenameAfterDrop": true,
+  "stressTestsPassed": 3,
+  "baselineTestsPassed": 35,
+  "doctestsPassed": 1,
+  "strictClippyPassed": true,
+  "limitations": [
+    "Audio time was advanced without sleeps; this is not a wall-clock 60-minute soak.",
+    "No OS audio, WebSocket or app Start/Stop resources are exercised by core-only tests.",
+    "Current/revision allocation bounds are conservative estimates, not an allocator profiler.",
+    "Process working set was sampled at approximately 21-27 MiB, not continuously profiled.",
+    "Row-count eviction performs a retained-history SQL scan on each final write; the debug stress duration includes this cost."
+  ]
+}
